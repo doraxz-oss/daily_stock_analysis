@@ -839,8 +839,9 @@ def format_feishu_markdown(content: str) -> str:
     # 处理末尾的表格
     if table_buffer:
         _flush_table_rows(table_buffer, lines)
-
-    return "\n".join(lines).strip()
+        
+    formatted = "\n".join(lines).strip()
+    return formatted.replace("<", "&lt;").replace(">", "&gt;")
 
 
 def _format_telegram_markdown_unprotected(content: str) -> str:
